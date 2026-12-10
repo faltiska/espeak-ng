@@ -1,0 +1,13 @@
+// Manual pronunciation overrides for Romanian, edited by hand.
+// Entries here win over extra/ro_listx (generated from RoLEX), ro_list and ro_rules.
+// After editing, rebuild the data: cmake --build build-matcha --target data
+//
+// Format: word<TAB>phonemes, using eSpeak phoneme names (see extra/ro_listx for examples):
+//   '  primary stress before the stressed vowel     ,  secondary stress
+//   @ = ă   y = â/î   I^ = final non-syllabic i   ea Oa = diphthongs   * = tap r
+//   |  separates phonemes that would otherwise merge (e|a, not the diphthong ea)
+// Write ş ţ with cedilla, like the other eSpeak files.
+// Check a word with: ESPEAK_DATA_PATH=build-matcha build-matcha/src/espeak-ng -v ro -q -x --ipa "word"
+//
+// Example:
+// copii	k'opiI

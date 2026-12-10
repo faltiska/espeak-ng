@@ -137,6 +137,12 @@ foreach(_dict_name ${_dict_compile_list})
   if(EXISTS "${DICT_SRC_DIR}/${_dict_name}_emoji")
     list(APPEND _dict_deps "${DICT_SRC_DIR}/${_dict_name}_emoji")
   endif()
+  # <lang>_extra is compiled last, so its entries override all the other files.
+  if(EXISTS "${DICT_SRC_DIR}/${_dict_name}_extra")
+    list(APPEND _dict_deps "${DICT_SRC_DIR}/${_dict_name}_extra")
+  else()
+    file(REMOVE "${DICT_TMP_DIR}/${_dict_name}_extra")
+  endif()
 
   add_custom_command(
     OUTPUT "${_dict_target}"
