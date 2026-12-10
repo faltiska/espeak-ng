@@ -55,8 +55,8 @@ cmake --build build-matcha --target data
 
 - `BUILD_SHARED_LIBS=ON` is required: the default is a static library, and phonemizer needs
   `libespeak-ng.so`.
-- Audio output, libsonic and MBROLA are off so the library depends on nothing but libc.
-  phonemizer only uses text-to-phoneme conversion.
+- Audio output, libsonic and MBROLA are off, so the library only depends on the C/C++ runtime
+  (libc, libm, libstdc++, libgcc_s). phonemizer only uses text-to-phoneme conversion.
 
 Run the tests (upstream's tests plus `tests/customizations.test`):
 
@@ -131,8 +131,17 @@ build.
 
 - One Romanian word: edit `dictsource/ro_extra`, then rebuild the data
   (`cmake --build build-matcha --target data`).
-- Romanian rules (`ro_rules`, `ro_list`): edit them, then regenerate `ro_listx` with the RoLEX
-  tooling in `matcha/`, so `ro_listx` only keeps the words the rules still get wrong.
+- Romanian rules (`ro_rules`, `ro_list`), or after updating to a newer upstream: regenerate
+  `ro_listx`, so it only keeps the words the rules still get wrong. This needs a Python with
+  phonemizer, and takes under a minute:
+
+  ```bash
+  PYTHON=/path/to/venv/bin/python matcha/build_ro_listx.sh
+  ```
+
+  It downloads RoLEX once into `.cache/rolex`, rebuilds `build-matcha`, rewrites
+  `dictsource/extra/ro_listx` and `matcha/reports/`, and rebuilds the data. Review the diff
+  before committing.
 - Any language: add a case to `tests/customizations.test`, then run `ctest`.
 
 Check a word quickly:
