@@ -233,3 +233,4 @@ espeak-ng-data/mbrola_ph/*_phtrans
 
 # matcha tooling
 matcha/__pycache__/
+dist/
