@@ -1,4 +1,4 @@
-RoLEX (bcdce3ce7b06a525a82040cf91afa6e9674af769) vs eSpeak-ng 1.51 Romanian rules
+RoLEX (bcdce3ce7b06a525a82040cf91afa6e9674af769) vs eSpeak-ng 1.53.0 Romanian rules
 
 Word forms compared:             261503
   rules already agree:           144317
