@@ -237,7 +237,9 @@ _0M2	miljO~
 _0M3	miljar
 _0and	e
 _dpt	virgyl
-_roman	rom'E~
+// matcha: Roman numerals are read as plain numbers ("Henry III" = "Henry three"),
+// so the word eSpeak puts before them is disabled.
+// _roman	rom'E~
 
 //some numbers have special pronunciation in Belgium and Switzerland
 

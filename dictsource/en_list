@@ -478,7 +478,9 @@ _0M10   n0n'Ili@n
 
 ?!3 _0and	@n
 _dpt	pOInt
-_roman	roUm@n_
+// matcha: Roman numerals are read as plain numbers ("Henry III" = "Henry three"),
+// so the word eSpeak puts before them is disabled.
+// _roman	roUm@n_
 
 _#st	st
 _#nd	@nd

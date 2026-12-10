@@ -175,7 +175,9 @@ _1M19	'aIn@||n,o:nIlj'ard@
 _0M20	de:tsIlj'o:n@n
 _1M20	'aIn@||de:tsIlj'o:n
 _0and	||_|Unt
-_roman	rY:mIS
+// matcha: Roman numerals are read as plain numbers ("Henry III" = "Henry three"),
+// so the word eSpeak puts before them is disabled.
+// _roman	rY:mIS
 _dpt	_kOmA:
 _#er	3
 _#ern	3n
