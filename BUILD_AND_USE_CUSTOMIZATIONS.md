@@ -232,7 +232,8 @@ In matcha-tts:
 - Tests in `tests/test_phonemizers.py` that depend on the old setup:
   - `TestCustomDictionariesMatchStockExceptRoman` compares with the system `espeak-ng`; drop
     it (`tests/customizations.test` covers it here) or use this build's CLI.
-  - The tests of `espeak/bin/<lang>` and `MATCHA_ESPEAK_RO_DATA` (missing or incomplete folder).
+  - `TestCustomRomanianDictionary` (the `espeak/bin/ro` folder, `MATCHA_ESPEAK_RO_DATA`, missing or
+    incomplete folder).
   - `TestEspeakStateLeak.test_trigger_still_corrupts_a_backend_without_the_reset` will fail,
     because the bug is fixed here; the other state-leak tests should still pass.
 - Phonemize the corpus with the new build, record `BUILD_COMMIT` in the checkpoints, and tag
