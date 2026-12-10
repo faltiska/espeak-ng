@@ -1,0 +1,34 @@
+#!/bin/sh
+# Tests for the matcha-tts customizations of this fork (see BUILD_AND_USE_CUSTOMIZATIONS.md).
+# include common script
+. "`dirname $0`/common"
+
+# en, fr, de: Roman numerals are read like the Arabic number, without the word "Roman"
+# ("römisch", "romain") that the stock _roman entry of <lang>_list adds.
+test_phon en "h'Enri Tr'i: w0z k'IN" "Henry III was king" "en: no Roman word"
+test_phon en "h'Enri Tr'i: w0z k'IN" "Henry 3 was king" "en: same as the Arabic number"
+test_phon en-US "h'Enri Tr'i: wVz k'IN" "Henry III was king" "en-US: no Roman word"
+test_phon en-US "l'u:i f'o@ti:n" "Louis XIV" "en-US: no Roman word"
+test_phon en "aI d'Id" "I did" "en: single letter I stays a pronoun"
+test_phon fr "_|A~r'i trw'az2 et'E rw'a" "Henri III était roi" "fr: no Roman word"
+test_phon fr "_|A~r'i trw'az2 et'E rw'a" "Henri 3 était roi" "fr: same as the Arabic number"
+test_phon de "h'aInrIC dr'aI vA:r k'Y:nIC" "Heinrich III war König" "de: no Roman word"
+test_phon de "h'aInrIC dr'aI vA:r k'Y:nIC" "Heinrich 3 war König" "de: same as the Arabic number"
+test_phon ro "k'a*ol t@-*'eI_! a fost r'edZe" "Carol III a fost rege" "ro: Roman numeral read as a number (stock behaviour; stress from ro_listx)"
+
+# fr reads some loanwords with the English dictionary, which is in the same data folder.
+test_phon fr "l@- (en)f'UtbO:l(fr)" "le football" "fr: switch to the en dictionary"
+
+# ro_rules: affricates and palatal stops before a/u, and ui before e, as in RoLEX.
+test_phon ro "tS'as" "ceas" "ro_rules: ce (a"
+test_phon ro ",artif'itSu" "artificiu" "ro_rules: ci (u"
+test_phon ro "kj'am@" "cheamă" "ro_rules: che (a"
+test_phon ro "dZ'an" "gean" "ro_rules: ge (a"
+test_phon ro "gj'at@" "gheată" "ro_rules: ghe (a"
+test_phon ro ",alk@tuj'esk" "alcătuiesc" "ro_rules: ui (e"
+
+# extra/ro_listx: RoLEX stress and vowels where the rules disagree.
+test_phon ro ",abandon'atele" "abandonatele" "ro_listx: RoLEX stress"
+test_phon ro ",abad'i;a" "abadia" "ro_listx: RoLEX hiatus"
+# Homograph cópii / copíi: the rules already give one RoLEX reading, so ro_listx leaves it alone.
+test_phon ro "k'opiI" "copii" "ro_listx: homograph left to the rules"
